@@ -1,0 +1,40 @@
+package common;
+
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+
+public class solicitar {
+
+    public solicitar() {
+        throw new UnsupportedOperationException("La clase \"solicitar\" es utilitaria, no se puede instanciar");
+    }
+
+    public static String datoString(JPanel jPanel1, String mensaje, String titulo) {
+        return JOptionPane.showInputDialog(jPanel1, mensaje, titulo, JOptionPane.QUESTION_MESSAGE);
+    }
+
+    public static int datoInteger(JPanel jPanel1, String mensaje, String titulo) {
+        int aux = 0;
+        while (true) {
+            try {
+                String temp = JOptionPane.showInputDialog(jPanel1, mensaje, titulo, JOptionPane.QUESTION_MESSAGE);
+                if (temp != null) {
+                    aux = Integer.parseInt(temp);
+                } else {
+                    break;
+                }
+            } catch (NumberFormatException ex) {
+                mostrar.error(jPanel1, "El dato ingresado no es numérico.");
+            }
+        }
+        return aux;
+    }
+
+    public static void datoOption(JPanel jPanel1, String mensaje) {
+
+    }
+
+    public static void confimacion(JPanel jPanel1, String mensaje) {
+
+    }
+}
