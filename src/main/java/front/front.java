@@ -1014,11 +1014,12 @@ jLabelAgregarCantante.addMouseListener(new java.awt.event.MouseAdapter() {
     }//GEN-LAST:event_jLabelModificarCantanteMouseClicked
 
     private void jLabelEliminarCantanteMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabelEliminarCantanteMouseClicked
+        listaCantantes.eliminarCantante(jPanel1);
         jTextAreaCantantes.setText(listaCantantes.imprimir());
     }//GEN-LAST:event_jLabelEliminarCantanteMouseClicked
 
     private void jLabelBuscarCantanteMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabelBuscarCantanteMouseClicked
-        // TODO add your handling code here:
+        listaCantantes.buscarCantante(jPanel1);
     }//GEN-LAST:event_jLabelBuscarCantanteMouseClicked
 
     private void jLabelMayorMenorCantanteMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabelMayorMenorCantanteMouseClicked

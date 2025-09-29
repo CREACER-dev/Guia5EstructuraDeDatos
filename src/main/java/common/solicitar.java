@@ -34,7 +34,12 @@ public class solicitar {
 
     }
 
-    public static void confimacion(JPanel jPanel1, String mensaje) {
-
+    public static boolean confirmacion(JPanel jPanel1, String mensaje) {
+        int option = JOptionPane.showConfirmDialog(jPanel1, mensaje, "Seleccione", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+        if (option == 0) {
+            return true;
+        } else {
+            return false;
+        }
     }
 }
