@@ -14,12 +14,12 @@ public class solicitar {
     }
 
     public static int datoInteger(JPanel jPanel1, String mensaje, String titulo) {
-        int aux = 0;
+        int aux = Integer.MIN_VALUE;
         while (true) {
             try {
                 String temp = JOptionPane.showInputDialog(jPanel1, mensaje, titulo, JOptionPane.QUESTION_MESSAGE);
                 if (temp != null) {
-                    aux = Integer.parseInt(temp);
+                    return Integer.parseInt(temp);
                 } else {
                     break;
                 }

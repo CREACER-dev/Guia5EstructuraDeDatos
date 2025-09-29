@@ -4,14 +4,18 @@ import java.awt.CardLayout;
 import java.awt.Color;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import cantantesFamosos.*;
+import java.awt.Font;
 
 public class front extends javax.swing.JFrame {
 
     private String ubicacion;
     private String accion = "";
+    private ListaCantantesFamosos listaCantantes;
 
     public front() {
         initComponents();
+        listaCantantes = new ListaCantantesFamosos();
         clicked("home", jPanelHome, jLabelHome);
     }
 
@@ -80,7 +84,7 @@ public class front extends javax.swing.JFrame {
         jPanelCardsPrincipal = new javax.swing.JPanel();
         home = new javax.swing.JPanel();
         universidad = new javax.swing.JPanel();
-        jPanel10 = new javax.swing.JPanel();
+        jPanelButtonUniversidad = new javax.swing.JPanel();
         jPanel11 = new javax.swing.JPanel();
         jPanelAgregarEstudiante = new javax.swing.JPanel();
         jLabelAgregarEstudiante = new javax.swing.JLabel();
@@ -91,11 +95,9 @@ public class front extends javax.swing.JFrame {
         jLabelBuscarEstudiante = new javax.swing.JLabel();
         jPanelBorrarEstudiante = new javax.swing.JPanel();
         jLabelBorrarEstudiante = new javax.swing.JLabel();
-        cardsUniversidad = new javax.swing.JPanel();
-        jPanel16 = new javax.swing.JPanel();
-        jPanelFormAgregarEstudiante = new javax.swing.JPanel();
-        jPanel3 = new javax.swing.JPanel();
-        jPanel13 = new javax.swing.JPanel();
+        jPanelPrincipalUniversidad = new javax.swing.JPanel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTextAreaUniversidad = new javax.swing.JTextArea();
         cantantes = new javax.swing.JPanel();
         jPanel5 = new javax.swing.JPanel();
         jPanel6 = new javax.swing.JPanel();
@@ -112,10 +114,9 @@ public class front extends javax.swing.JFrame {
         jLabelMayorMenorCantante = new javax.swing.JLabel();
         jPanelMenorMayorCantante = new javax.swing.JPanel();
         jLabelMenorMayorCantante = new javax.swing.JLabel();
-        cardsCantantes = new javax.swing.JPanel();
         jPanelPrincipalCantantes = new javax.swing.JPanel();
-        jPanel14 = new javax.swing.JPanel();
-        jPanel15 = new javax.swing.JPanel();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        jTextAreaCantantes = new javax.swing.JTextArea();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setLocationByPlatform(true);
@@ -357,9 +358,9 @@ public class front extends javax.swing.JFrame {
             new java.awt.Font("Roboto", 0, 14),
             new java.awt.Color(0, 0, 0)));
 
-    jPanel10.setBackground(new java.awt.Color(255, 255, 255));
-    jPanel10.setPreferredSize(new java.awt.Dimension(335, 29));
-    jPanel10.setLayout(new java.awt.GridLayout(0, 1));
+    jPanelButtonUniversidad.setBackground(new java.awt.Color(255, 255, 255));
+    jPanelButtonUniversidad.setPreferredSize(new java.awt.Dimension(335, 29));
+    jPanelButtonUniversidad.setLayout(new java.awt.GridLayout(0, 1));
 
     jPanel11.setBackground(new java.awt.Color(255, 255, 255));
     jPanel11.setLayout(new java.awt.GridLayout(1, 0));
@@ -440,7 +441,7 @@ public class front extends javax.swing.JFrame {
 
     jPanel11.add(jPanelModificarEstudiante);
 
-    jPanel10.add(jPanel11);
+    jPanelButtonUniversidad.add(jPanel11);
 
     jPanel12.setBackground(new java.awt.Color(255, 255, 255));
     jPanel12.setForeground(new java.awt.Color(255, 255, 255));
@@ -522,68 +523,31 @@ public class front extends javax.swing.JFrame {
 
     jPanel12.add(jPanelBorrarEstudiante);
 
-    jPanel10.add(jPanel12);
+    jPanelButtonUniversidad.add(jPanel12);
 
-    cardsUniversidad.setBackground(new java.awt.Color(255, 255, 255));
-    cardsUniversidad.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
-    cardsUniversidad.setLayout(new java.awt.CardLayout());
+    jPanelPrincipalUniversidad.setBackground(new java.awt.Color(255, 255, 255));
+    jPanelPrincipalUniversidad.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
 
-    javax.swing.GroupLayout jPanel16Layout = new javax.swing.GroupLayout(jPanel16);
-    jPanel16.setLayout(jPanel16Layout);
-    jPanel16Layout.setHorizontalGroup(
-        jPanel16Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-        .addGap(0, 362, Short.MAX_VALUE)
+    jTextAreaUniversidad.setColumns(20);
+    jTextAreaUniversidad.setRows(5);
+    jScrollPane1.setViewportView(jTextAreaUniversidad);
+    jTextAreaUniversidad.setEditable(false);
+    jTextAreaUniversidad.setFont(new Font("Monospaced", Font.PLAIN, 13));
+
+    javax.swing.GroupLayout jPanelPrincipalUniversidadLayout = new javax.swing.GroupLayout(jPanelPrincipalUniversidad);
+    jPanelPrincipalUniversidad.setLayout(jPanelPrincipalUniversidadLayout);
+    jPanelPrincipalUniversidadLayout.setHorizontalGroup(
+        jPanelPrincipalUniversidadLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+        .addGroup(jPanelPrincipalUniversidadLayout.createSequentialGroup()
+            .addContainerGap()
+            .addComponent(jScrollPane1))
     );
-    jPanel16Layout.setVerticalGroup(
-        jPanel16Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-        .addGap(0, 358, Short.MAX_VALUE)
+    jPanelPrincipalUniversidadLayout.setVerticalGroup(
+        jPanelPrincipalUniversidadLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+        .addGroup(jPanelPrincipalUniversidadLayout.createSequentialGroup()
+            .addContainerGap()
+            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 352, Short.MAX_VALUE))
     );
-
-    cardsUniversidad.add(jPanel16, "cardPrincipal");
-
-    jPanelFormAgregarEstudiante.setBackground(new java.awt.Color(255, 255, 255));
-
-    javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
-    jPanel3.setLayout(jPanel3Layout);
-    jPanel3Layout.setHorizontalGroup(
-        jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-        .addGap(0, 0, Short.MAX_VALUE)
-    );
-    jPanel3Layout.setVerticalGroup(
-        jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-        .addGap(0, 30, Short.MAX_VALUE)
-    );
-
-    jPanel13.setBackground(new java.awt.Color(255, 255, 255));
-    jPanel13.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-
-    javax.swing.GroupLayout jPanel13Layout = new javax.swing.GroupLayout(jPanel13);
-    jPanel13.setLayout(jPanel13Layout);
-    jPanel13Layout.setHorizontalGroup(
-        jPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-        .addGap(0, 358, Short.MAX_VALUE)
-    );
-    jPanel13Layout.setVerticalGroup(
-        jPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-        .addGap(0, 318, Short.MAX_VALUE)
-    );
-
-    javax.swing.GroupLayout jPanelFormAgregarEstudianteLayout = new javax.swing.GroupLayout(jPanelFormAgregarEstudiante);
-    jPanelFormAgregarEstudiante.setLayout(jPanelFormAgregarEstudianteLayout);
-    jPanelFormAgregarEstudianteLayout.setHorizontalGroup(
-        jPanelFormAgregarEstudianteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-        .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-        .addComponent(jPanel13, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-    );
-    jPanelFormAgregarEstudianteLayout.setVerticalGroup(
-        jPanelFormAgregarEstudianteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-        .addGroup(jPanelFormAgregarEstudianteLayout.createSequentialGroup()
-            .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-            .addComponent(jPanel13, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-    );
-
-    cardsUniversidad.add(jPanelFormAgregarEstudiante, "cardAgregarEstudiante");
 
     javax.swing.GroupLayout universidadLayout = new javax.swing.GroupLayout(universidad);
     universidad.setLayout(universidadLayout);
@@ -591,16 +555,16 @@ public class front extends javax.swing.JFrame {
         universidadLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
         .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, universidadLayout.createSequentialGroup()
             .addGroup(universidadLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                .addComponent(jPanel10, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(cardsUniversidad, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addComponent(jPanelButtonUniversidad, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 364, Short.MAX_VALUE)
+                .addComponent(jPanelPrincipalUniversidad, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addContainerGap())
     );
     universidadLayout.setVerticalGroup(
         universidadLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
         .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, universidadLayout.createSequentialGroup()
-            .addComponent(jPanel10, javax.swing.GroupLayout.DEFAULT_SIZE, 58, Short.MAX_VALUE)
+            .addComponent(jPanelButtonUniversidad, javax.swing.GroupLayout.DEFAULT_SIZE, 58, Short.MAX_VALUE)
             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-            .addComponent(cardsUniversidad, javax.swing.GroupLayout.PREFERRED_SIZE, 360, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addComponent(jPanelPrincipalUniversidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
             .addContainerGap())
     );
 
@@ -865,53 +829,26 @@ jLabelAgregarCantante.addMouseListener(new java.awt.event.MouseAdapter() {
 
     jPanel5.add(jPanel7);
 
-    cardsCantantes.setBackground(new java.awt.Color(255, 255, 255));
-    cardsCantantes.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
-    cardsCantantes.setLayout(new java.awt.CardLayout());
-
     jPanelPrincipalCantantes.setBackground(new java.awt.Color(255, 255, 255));
+    jPanelPrincipalCantantes.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
 
-    javax.swing.GroupLayout jPanel14Layout = new javax.swing.GroupLayout(jPanel14);
-    jPanel14.setLayout(jPanel14Layout);
-    jPanel14Layout.setHorizontalGroup(
-        jPanel14Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-        .addGap(0, 362, Short.MAX_VALUE)
-    );
-    jPanel14Layout.setVerticalGroup(
-        jPanel14Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-        .addGap(0, 30, Short.MAX_VALUE)
-    );
+    jTextAreaCantantes.setColumns(20);
+    jTextAreaCantantes.setRows(5);
+    jScrollPane3.setViewportView(jTextAreaCantantes);
+    jTextAreaCantantes.setEditable(false);
 
-    jPanel15.setBackground(new java.awt.Color(255, 255, 255));
-    jPanel15.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-
-    javax.swing.GroupLayout jPanel15Layout = new javax.swing.GroupLayout(jPanel15);
-    jPanel15.setLayout(jPanel15Layout);
-    jPanel15Layout.setHorizontalGroup(
-        jPanel15Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-        .addGap(0, 0, Short.MAX_VALUE)
-    );
-    jPanel15Layout.setVerticalGroup(
-        jPanel15Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-        .addGap(0, 318, Short.MAX_VALUE)
-    );
+    jTextAreaCantantes.setFont(new Font("Monospaced", Font.PLAIN, 13));
 
     javax.swing.GroupLayout jPanelPrincipalCantantesLayout = new javax.swing.GroupLayout(jPanelPrincipalCantantes);
     jPanelPrincipalCantantes.setLayout(jPanelPrincipalCantantesLayout);
     jPanelPrincipalCantantesLayout.setHorizontalGroup(
         jPanelPrincipalCantantesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-        .addComponent(jPanel14, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-        .addComponent(jPanel15, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        .addComponent(jScrollPane3)
     );
     jPanelPrincipalCantantesLayout.setVerticalGroup(
         jPanelPrincipalCantantesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-        .addGroup(jPanelPrincipalCantantesLayout.createSequentialGroup()
-            .addComponent(jPanel14, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-            .addComponent(jPanel15, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        .addComponent(jScrollPane3, javax.swing.GroupLayout.DEFAULT_SIZE, 358, Short.MAX_VALUE)
     );
-
-    cardsCantantes.add(jPanelPrincipalCantantes, "principalCantantes");
 
     javax.swing.GroupLayout cantantesLayout = new javax.swing.GroupLayout(cantantes);
     cantantes.setLayout(cantantesLayout);
@@ -919,8 +856,8 @@ jLabelAgregarCantante.addMouseListener(new java.awt.event.MouseAdapter() {
         cantantesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
         .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, cantantesLayout.createSequentialGroup()
             .addGroup(cantantesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                .addComponent(jPanel5, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(cardsCantantes, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addComponent(jPanel5, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 364, Short.MAX_VALUE)
+                .addComponent(jPanelPrincipalCantantes, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addContainerGap())
     );
     cantantesLayout.setVerticalGroup(
@@ -928,7 +865,7 @@ jLabelAgregarCantante.addMouseListener(new java.awt.event.MouseAdapter() {
         .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, cantantesLayout.createSequentialGroup()
             .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, 58, Short.MAX_VALUE)
             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-            .addComponent(cardsCantantes, javax.swing.GroupLayout.PREFERRED_SIZE, 360, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addComponent(jPanelPrincipalCantantes, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
             .addContainerGap())
     );
 
@@ -1003,11 +940,11 @@ jLabelAgregarCantante.addMouseListener(new java.awt.event.MouseAdapter() {
 
     private void jLabelUniversidadMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabelUniversidadMouseClicked
         clicked("universidad", jPanelUniversidad, jLabelUniversidad);
-        cambioCard(cardsUniversidad, "principalUniversidad");
     }//GEN-LAST:event_jLabelUniversidadMouseClicked
 
     private void jLabelCantantesMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabelCantantesMouseClicked
         clicked("cantantes", jPanelCantantes, jLabelCantantes);
+        jTextAreaCantantes.setText(listaCantantes.imprimir());
     }//GEN-LAST:event_jLabelCantantesMouseClicked
 
     private void jLabelExitMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabelExitMouseClicked
@@ -1067,15 +1004,16 @@ jLabelAgregarCantante.addMouseListener(new java.awt.event.MouseAdapter() {
     }//GEN-LAST:event_jPanelBuscarCantanteMouseEntered
 
     private void jLabelAgregarCantanteMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabelAgregarCantanteMouseClicked
-        // TODO add your handling code here:
+        listaCantantes.setCantanteFamoso(jPanel1);
+        jTextAreaCantantes.setText(listaCantantes.imprimir());
     }//GEN-LAST:event_jLabelAgregarCantanteMouseClicked
 
     private void jLabelModificarCantanteMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabelModificarCantanteMouseClicked
-        // TODO add your handling code here:
+        jTextAreaCantantes.setText(listaCantantes.imprimir());
     }//GEN-LAST:event_jLabelModificarCantanteMouseClicked
 
     private void jLabelEliminarCantanteMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabelEliminarCantanteMouseClicked
-        // TODO add your handling code here:
+        jTextAreaCantantes.setText(listaCantantes.imprimir());
     }//GEN-LAST:event_jLabelEliminarCantanteMouseClicked
 
     private void jLabelBuscarCantanteMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabelBuscarCantanteMouseClicked
@@ -1091,7 +1029,7 @@ jLabelAgregarCantante.addMouseListener(new java.awt.event.MouseAdapter() {
     }//GEN-LAST:event_jLabelMenorMayorCantanteMouseClicked
 
     private void jLabelAgregarEstudianteMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabelAgregarEstudianteMouseClicked
-        cambioCard(cardsUniversidad, "cardAgregarEstudiante");
+        cambioCard(jPanelPrincipalUniversidad, "cardAgregarEstudiante");
     }//GEN-LAST:event_jLabelAgregarEstudianteMouseClicked
 
     private void jLabelAgregarEstudianteMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabelAgregarEstudianteMouseEntered
@@ -1147,8 +1085,6 @@ jLabelAgregarCantante.addMouseListener(new java.awt.event.MouseAdapter() {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel cantantes;
-    private javax.swing.JPanel cardsCantantes;
-    private javax.swing.JPanel cardsUniversidad;
     private javax.swing.JPanel home;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabelAgregarCantante;
@@ -1166,15 +1102,9 @@ jLabelAgregarCantante.addMouseListener(new java.awt.event.MouseAdapter() {
     private javax.swing.JLabel jLabelModificarEstudiante;
     private javax.swing.JLabel jLabelUniversidad;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel10;
     private javax.swing.JPanel jPanel11;
     private javax.swing.JPanel jPanel12;
-    private javax.swing.JPanel jPanel13;
-    private javax.swing.JPanel jPanel14;
-    private javax.swing.JPanel jPanel15;
-    private javax.swing.JPanel jPanel16;
     private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel5;
     private javax.swing.JPanel jPanel6;
@@ -1186,18 +1116,23 @@ jLabelAgregarCantante.addMouseListener(new java.awt.event.MouseAdapter() {
     private javax.swing.JPanel jPanelBorrarEstudiante;
     private javax.swing.JPanel jPanelBuscarCantante;
     private javax.swing.JPanel jPanelBuscarEstudiante;
+    private javax.swing.JPanel jPanelButtonUniversidad;
     private javax.swing.JPanel jPanelCantantes;
     private javax.swing.JPanel jPanelCardsPrincipal;
     private javax.swing.JPanel jPanelEliminarCantante;
     private javax.swing.JPanel jPanelExit;
-    private javax.swing.JPanel jPanelFormAgregarEstudiante;
     private javax.swing.JPanel jPanelHome;
     private javax.swing.JPanel jPanelMayorMenorCantante;
     private javax.swing.JPanel jPanelMenorMayorCantante;
     private javax.swing.JPanel jPanelModificarCantante;
     private javax.swing.JPanel jPanelModificarEstudiante;
     private javax.swing.JPanel jPanelPrincipalCantantes;
+    private javax.swing.JPanel jPanelPrincipalUniversidad;
     private javax.swing.JPanel jPanelUniversidad;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane3;
+    private javax.swing.JTextArea jTextAreaCantantes;
+    private javax.swing.JTextArea jTextAreaUniversidad;
     private javax.swing.JPanel universidad;
     // End of variables declaration//GEN-END:variables
 }
