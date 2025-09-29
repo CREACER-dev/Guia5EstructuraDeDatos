@@ -59,19 +59,34 @@ public class ListaCantantesFamosos {
                     ? 6
                     : services.mayorTamanio(listaCantantesFamosos, "getTotalVentas")
                     );
+            int total = tamNombre + tamDisco + tamCantidad + 17;
+            int id = 1;
+            temp.append(services.separador(total, '-') + "\n");
             temp.append(String.format(
-                    "| %-"+ tamNombre +"s | %-" + tamDisco + "s | %-" + tamCantidad + "s |\n",
-                    "Nombres", "Nombre disco", "Ventas")
+                    "| %-4s | %-"+ tamNombre +"s | %-" + tamDisco + "s | %-" + tamCantidad + "s |\n",
+                    "ID", "Nombres", "Nombre disco", "Ventas")
             );
+            temp.append(services.separador(total, '-') + "\n");
             for (cantanteFamoso cantante : listaCantantesFamosos) {
                 temp.append(String.format(
-                        "| %-" + tamNombre + "s | %-" + tamDisco + "s | %-" + tamCantidad + "s |\n",
-                        cantante.getNombre(), cantante.getDiscoMasVentas(), cantante.getTotalVentas())
+                        "| %-4s | %-" + tamNombre + "s | %-" + tamDisco + "s | %-" + tamCantidad + "s |\n",
+                        id, cantante.getNombre(), cantante.getDiscoMasVentas(), cantante.getTotalVentas())
                 );
+                id ++;
             }
+            temp.append(services.separador(total, '-') + "\n");
         } else {
             temp.append("La lista de cantantes está vacía...");
         }
         return temp.toString();
+    }
+    
+    public void modificarCantante(JPanel jPanel1){
+        int id = solicitar.datoInteger(jPanel1, "Ingrese el ID del cantante", "Modificar cantante") - 1;
+        if (listaCantantesFamosos.contains(id)) {
+            
+        } else {
+            mostrar.error(jPanel1, "El cantante (" + (id + 1) + ") no existe.");
+        }
     }
 }

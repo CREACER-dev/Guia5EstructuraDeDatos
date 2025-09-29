@@ -1009,6 +1009,7 @@ jLabelAgregarCantante.addMouseListener(new java.awt.event.MouseAdapter() {
     }//GEN-LAST:event_jLabelAgregarCantanteMouseClicked
 
     private void jLabelModificarCantanteMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabelModificarCantanteMouseClicked
+        listaCantantes.modificarCantante(jPanel1);
         jTextAreaCantantes.setText(listaCantantes.imprimir());
     }//GEN-LAST:event_jLabelModificarCantanteMouseClicked
 

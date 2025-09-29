@@ -39,9 +39,19 @@ public class services {
         return temp;
     }
     
-    public static String separador(int tam, String character) {
+    
+    /**
+     * Método encargado de crear una barra separadora
+     * 
+     * @param tam Se especifica la longitud de la barra
+     * @param character La barra será construida con el caracter agregado
+     * @return Retorna la barra construida (String)
+     */
+    public static String separador(int tam, char character) {
         StringBuilder temp = new StringBuilder();
-        
-        return temp;
+        for (int i = 0; i < tam; i++) {
+            temp.append(character);
+        }
+        return temp.toString();
     }
 }
