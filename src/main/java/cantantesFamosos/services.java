@@ -38,4 +38,10 @@ public class services {
         }
         return temp;
     }
+    
+    public static String separador(int tam, String character) {
+        StringBuilder temp = new StringBuilder();
+        
+        return temp;
+    }
 }
