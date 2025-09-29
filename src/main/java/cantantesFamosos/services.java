@@ -1,0 +1,41 @@
+package cantantesFamosos;
+
+import java.lang.reflect.Method;
+import java.util.ArrayList;
+
+public class services {
+
+    private services() {
+        throw new UnsupportedOperationException("Esta clase es utilitaria, no se puede instanciar");
+    }
+
+    /**
+     * Método encargado de buscar el valor más grande de un atributo de clase
+     *
+     * @param lista Se carga la lista para recorrerla
+     * @param metodo Agregar el nombre exacto del método de la clase (getNombre,
+     * getDiscoMasVentas, getTotalVentas)
+     * @return Retorna un número entero
+     */
+    public static int mayorTamanio(ArrayList<cantanteFamoso> lista, String metodo) {
+        int temp = Integer.MIN_VALUE;
+        try {
+            for (cantanteFamoso cantante : lista) {
+                Method getter = cantante.getClass().getDeclaredMethod(metodo);
+                Object valor = getter.invoke(cantante);
+                if (valor instanceof String && ((String) valor).length() > temp) {
+                    temp = ((String) valor).length();
+                } else if (valor instanceof Integer && String.valueOf(valor).length() > temp) {
+                    temp = String.valueOf(valor).length();
+                }
+            }
+        } catch (java.lang.NoSuchMethodException ex) {
+            System.out.println(ex + " - No existe el método " + metodo + " en la clase cantanteFamoso");
+        } catch (java.lang.IllegalAccessException ex) {
+            System.out.println(ex);
+        } catch (java.lang.reflect.InvocationTargetException ex) {
+            System.out.println(ex);
+        }
+        return temp;
+    }
+}
