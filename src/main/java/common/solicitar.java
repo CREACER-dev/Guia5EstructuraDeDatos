@@ -30,8 +30,10 @@ public class solicitar {
         return aux;
     }
 
-    public static void datoOption(JPanel jPanel1, String mensaje) {
-
+    public static String datoOption(JPanel jPanel1, String mensaje, String[] options) {
+        int select = JOptionPane.showOptionDialog(jPanel1, mensaje, "Seleccione", JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[options.length - 1]);
+        System.out.println(select);
+        return (select < 0 ? null : options[select]);
     }
 
     public static boolean confirmacion(JPanel jPanel1, String mensaje) {

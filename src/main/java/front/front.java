@@ -5,16 +5,19 @@ import java.awt.Color;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import cantantesFamosos.*;
+import universidad.gestionUniversidad;
 import java.awt.Font;
 
 public class front extends javax.swing.JFrame {
 
     private String ubicacion;
     private String accion = "";
+    private gestionUniversidad personalUniversidad;
     private ListaCantantesFamosos listaCantantes;
 
     public front() {
         initComponents();
+        personalUniversidad = new gestionUniversidad();
         listaCantantes = new ListaCantantesFamosos();
         clicked("home", jPanelHome, jLabelHome);
     }
@@ -940,6 +943,7 @@ jLabelAgregarCantante.addMouseListener(new java.awt.event.MouseAdapter() {
 
     private void jLabelUniversidadMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabelUniversidadMouseClicked
         clicked("universidad", jPanelUniversidad, jLabelUniversidad);
+        jTextAreaUniversidad.setText(personalUniversidad.imprimir());
     }//GEN-LAST:event_jLabelUniversidadMouseClicked
 
     private void jLabelCantantesMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabelCantantesMouseClicked
@@ -1031,7 +1035,8 @@ jLabelAgregarCantante.addMouseListener(new java.awt.event.MouseAdapter() {
     }//GEN-LAST:event_jLabelMenorMayorCantanteMouseClicked
 
     private void jLabelAgregarEstudianteMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabelAgregarEstudianteMouseClicked
-        cambioCard(jPanelPrincipalUniversidad, "cardAgregarEstudiante");
+        personalUniversidad.setPersonal(jPanel1);
+        jTextAreaUniversidad.setText(personalUniversidad.imprimir());
     }//GEN-LAST:event_jLabelAgregarEstudianteMouseClicked
 
     private void jLabelAgregarEstudianteMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabelAgregarEstudianteMouseEntered
