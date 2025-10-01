@@ -1023,11 +1023,11 @@ jLabelAgregarCantante.addMouseListener(new java.awt.event.MouseAdapter() {
     }//GEN-LAST:event_jLabelBuscarCantanteMouseClicked
 
     private void jLabelMayorMenorCantanteMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabelMayorMenorCantanteMouseClicked
-        // TODO add your handling code here:
+        jTextAreaCantantes.setText(listaCantantes.mayorMenor());
     }//GEN-LAST:event_jLabelMayorMenorCantanteMouseClicked
 
     private void jLabelMenorMayorCantanteMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabelMenorMayorCantanteMouseClicked
-        // TODO add your handling code here:
+        jTextAreaCantantes.setText(listaCantantes.menorMayor());
     }//GEN-LAST:event_jLabelMenorMayorCantanteMouseClicked
 
     private void jLabelAgregarEstudianteMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabelAgregarEstudianteMouseClicked

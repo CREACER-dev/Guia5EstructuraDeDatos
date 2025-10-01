@@ -1,7 +1,6 @@
 package cantantesFamosos;
 
-import common.mostrar;
-import common.solicitar;
+import common.*;
 import java.util.ArrayList;
 import javax.swing.JPanel;
 
@@ -131,5 +130,19 @@ public class ListaCantantesFamosos {
             }
         }
         mostrar.alerta(jPanel1, "No existe el cantante " + nombre);
+    }
+    
+    public String menorMayor() {
+        ArrayList<cantanteFamoso> temp = new ArrayList<>(ordenar.quickSort(listaCantantesFamosos, false));
+        listaCantantesFamosos.clear();
+        listaCantantesFamosos.addAll(temp);
+        return imprimir();
+    }
+    
+    public String mayorMenor() {
+        ArrayList<cantanteFamoso> temp = new ArrayList<>(ordenar.quickSort(listaCantantesFamosos, true));
+        listaCantantesFamosos.clear();
+        listaCantantesFamosos.addAll(temp);
+        return imprimir();
     }
 }

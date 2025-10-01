@@ -32,9 +32,9 @@ public class services {
         } catch (java.lang.NoSuchMethodException ex) {
             System.out.println(ex + " - No existe el método " + metodo + " en la clase cantanteFamoso");
         } catch (java.lang.IllegalAccessException ex) {
-            System.out.println(ex);
+            System.out.println("Error: " + ex);
         } catch (java.lang.reflect.InvocationTargetException ex) {
-            System.out.println(ex);
+            System.out.println("Error: " + ex);
         }
         return temp;
     }
